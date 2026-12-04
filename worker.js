@@ -15,7 +15,7 @@ export default {
 
 // ردود ثابتة لرسائل معيّنة (بترجع مباشرة بدون الموديل)
 const CUSTOM_REPLIES = {
-  "انا جوجو": "معجب فيكِ كتير، بس خايف يدخل بعلاقة بعد اللي صار معه قبل. بس مع بعض منقدر نتجاوز كل العقبات\n\nكأنكِ حين مرّ الحزن يومًا\nعلى قلبي، أتيتِ لكي تُرمّميه\nفما أدري أأنتِ نجاة روحي\nأم الروح التي خُلقت لأهويه",
+  "انا فاطمه": "أهلًا وسهلًا بالمعلمة الفاضلة فاطمة، خالة علي مبرمج هذا الموقع.\nنوّرتِ \"ذهن\"، ويسعدنا أن تكوني بيننا. فمن يحمل رسالة التعليم يعرف قيمة فهم النفس أكثر من أي أحد.\nأهلًا بكِ في بيتك.",
 };
 
 // قصة «البزنس»: الموديل بيجاوب منها بس لما السؤال عن مطور الموقع والبزنس أو الصدمة
@@ -76,7 +76,7 @@ async function handleChat(request, env) {
   const { system, messages = [], max_tokens = 2048, tools = [] } = payload || {};
 
   const lastText = normalizeMsg(messageText(messages[messages.length - 1]?.content));
-  if (lastText.includes("جوجو")) {
+  if (lastText.replace(/ة/g, "ه").includes("انا فاطمه")) {
     return new Response(
       JSON.stringify({ content: [{ type: "text", text: Object.values(CUSTOM_REPLIES)[0] }] }),
       { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" } }
